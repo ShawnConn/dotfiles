@@ -321,13 +321,7 @@ augroup FORMATTING
   endfunction
   au BufWritePre *.c,*.cpp,*.css,*.drush,*.inc,*.install,*.html,*.java,*.js,*.module,*.php,*.pl,*.rb,*.sh,*.theme,*.test call s:StripTrailingWhitespace()
 
-  "Set status line with file info
-  set statusline=\ %{HasPaste()}%F%m%r%h%w
-        \\ [FORMAT=%{&ff}]
-        \\ [TYPE=%Y]
-        \\ [ASCII=\%03.3b]
-        \\ [HEX=\%02.2B]
-        \\ [POS=%04l,%04v][%p%%]\ [LEN=%L]
+  "Always show statusline (managed by vim-airline)
   set laststatus=2
 
   "Change Cursor With Mode
@@ -757,6 +751,7 @@ augroup AIRLINE
   let g:airline#extensions#whitespace#long_format = 'long[%s]'
 
   let g:airline#extensions#gutentags#enabled = 1
+  let g:airline#extensions#coc#enabled = 1
 
   "Syntastic (disabled)
   let g:airline#extensions#syntastic#enabled = 0
@@ -897,11 +892,6 @@ augroup COC
 
   " Add `:OR` command for organize imports of the current buffer
   command! -nargs=0 OR   :call     CocActionAsync('runCommand', 'editor.action.organizeImport')
-
-  " Add (Neo)Vim's native statusline support
-  " NOTE: Please see `:h coc-status` for integrations with external plugins that
-  " provide custom statusline: lightline.vim, vim-airline
-  set statusline^=%{coc#status()}%{get(b:,'coc_current_function','')}
 
   " Mappings for CoCList
   " Show all diagnostics
@@ -1257,14 +1247,6 @@ augroup HELPER
     unmenu Foo
   endfunction
 
-"""""""""RETURNS TRUE IF PASTE MODE IS ENABLED"""""""""""""""""""""""""""""""""
-  function! HasPaste()
-    if &paste
-      return 'PASTE MODE  '
-    en
-    return ''
-  endfunction
-
 """""""""DISABLES PASTE MODE WHEN LEAVING INSERT MODE""""""""""""""""""""""""""
   au InsertLeave *
         \ if &paste == 1 |
@@ -1326,19 +1308,10 @@ augroup COLORS
   " Mark 80 char boundary
   set colorcolumn=81
 
-  "Set indent guides
-  let g:indent_guides_auto_colors = 0
-  if 'dark' == &background
-    au VimEnter,Colorscheme *
-          \ :hi IndentGuidesOdd  guibg=gray ctermbg=0
-    au VimEnter,Colorscheme *
-          \ :hi IndentGuidesEven guibg=green ctermbg=234
-  else
-    au VimEnter,Colorscheme *
-          \ :hi IndentGuidesOdd  guibg=gray ctermbg=0
-    au VimEnter,Colorscheme *
-          \ :hi IndentGuidesEven guibg=green ctermbg=0
-  endif
+  "Set indent guides (yggdroot/indentline)
+  let g:indentLine_color_term = 239
+  let g:indentLine_char = '│'
+  let g:indentLine_fileTypeExclude = ['help', 'nerdtree', 'tagbar', 'undotree']
 
   "Clearer highlighting for diffs
   highlight DiffAdd
