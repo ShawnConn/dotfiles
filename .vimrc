@@ -370,10 +370,6 @@ augroup FORMATTING
   set smarttab
   set smartindent
 
-  "Bracket formatting for new bloc
-  inoremap {<CR> {<CR>}<ESC>O
-  " FIX FOR SynHighlight: }
-
   "Round indentation to soft tab
   set shiftround
 
@@ -942,6 +938,7 @@ augroup COC
      \ 'coc-lightbulb',
      \ 'coc-markdown-preview-enhanced',
      \ '@yaegassy/coc-nginx',
+     \ 'coc-pairs',
      \ 'coc-phpls',
      \ 'coc-pydocstring',
      \ 'coc-pyright',

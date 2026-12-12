@@ -68,7 +68,6 @@ augroup PLUGINS
   Plug 'terryma/vim-expand-region'
   Plug 'tmhedberg/matchit'
   Plug 'tomlion/vim-solidity'
-  Plug 'townk/vim-autoclose'
   Plug 'tpope/vim-abolish'
   Plug 'tpope/vim-endwise'
   Plug 'tpope/vim-fugitive'
