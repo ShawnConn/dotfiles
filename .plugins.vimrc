@@ -36,7 +36,6 @@ augroup PLUGINS
   Plug 'groenewege/vim-less'
   Plug 'hashivim/vim-hashicorp-tools'
   Plug 'https://git.drupal.org/project/vimrc.git', {'rtp': 'bundle/vim-plugin-for-drupal/'}
-  Plug 'itchyny/vim-cursorword'
   Plug 'jelera/vim-javascript-syntax'
   if !has('nvim')
     Plug 'joonty/vdebug'

@@ -1088,7 +1088,7 @@ augroup INTERSTINGWORDS
   nnoremap <silent> <Leader>i :call InterestingWords('n')<CR>
   nnoremap <silent> <Leader>I :call UncolorAllWords()<CR>
 
-  let g:interestingWordsGUIColors = [
+  let g:interestingWordsTermColors = [
         \'134', '101', '211', '137', '214', '222']
 augroup END
 
