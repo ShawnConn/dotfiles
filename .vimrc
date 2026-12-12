@@ -918,6 +918,7 @@ augroup COC
      "\ 'coc-prettier',
   let g:coc_global_extensions = [
      \ '@yaegassy/coc-ansible',
+     \ 'coc-biome',
      \ 'coc-css',
      \ 'coc-docker',
      \ 'coc-explorer',
@@ -932,8 +933,7 @@ augroup COC
      \ 'coc-phpls',
      \ 'coc-pydocstring',
      \ 'coc-pyright',
-     \ 'coc-rome',
-     \ 'coc-rls',
+     \ 'coc-rust-analyzer',
      \ 'coc-sh',
      \ 'coc-solargraph',
      \ 'coc-spell-checker',

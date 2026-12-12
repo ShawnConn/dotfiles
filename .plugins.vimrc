@@ -13,9 +13,6 @@
     \| PlugInstall --sync | source $MYVIMRC
   \| endif
 
-  " add fzf to runtime
-  set rtp+=/usr/local/opt/fzf
-
   call plug#begin('~/.vim/plugged')
 
 """""""PLUGINS""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
@@ -35,8 +32,7 @@ augroup PLUGINS
   Plug 'godlygeek/tabular'
   Plug 'groenewege/vim-less'
   Plug 'hashivim/vim-hashicorp-tools'
-  Plug 'https://git.drupal.org/project/vimrc.git', {'rtp': 'bundle/vim-plugin-for-drupal/'}
-  Plug 'jelera/vim-javascript-syntax'
+  Plug 'https://git.drupalcode.org/project/vimrc.git', {'rtp': 'bundle/vim-plugin-for-drupal/'}
   if !has('nvim')
     Plug 'joonty/vdebug'
   endif
