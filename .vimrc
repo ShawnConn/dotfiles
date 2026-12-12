@@ -452,15 +452,6 @@ augroup HIGHLIGHTING
   "HCL highlighting
   autocmd BufRead,BufNewFile *.hcl set filetype=terraform
 
-  "HTML/PHP/JS/CSS autocomplete
-  au FileType css set omnifunc=csscomplete#CompleteCSS
-  au FileType html,markdown setlocal omnifunc=htmlcomplete#CompleteTags
-  au FileType javascript
-        \ setlocal omnifunc=javascriptcomplete#CompleteJS
-  au FileType php setlocal omnifunc=phpcomplete#CompletePHP
-  au FileType python setlocal omnifunc=pythoncomplete#Complete
-  au FileType xml setlocal omnifunc=xmlcomplete#CompleteTags
-
   "Drupal *.module and *.install files.
   au BufRead,BufNewFile *.module set filetype=php
   au BufRead,BufNewFile *.drush set filetype=php
@@ -951,7 +942,7 @@ augroup COC
      \ 'coc-lightbulb',
      \ 'coc-markdown-preview-enhanced',
      \ '@yaegassy/coc-nginx',
-     \ 'coc-phpactor',
+     \ 'coc-phpls',
      \ 'coc-pydocstring',
      \ 'coc-pyright',
      \ 'coc-rome',
